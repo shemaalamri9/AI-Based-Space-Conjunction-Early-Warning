@@ -1,0 +1,18 @@
+# AI-Based Early Warning and Risk Prioritization System
+
+# Data processing and numerical calculations
+numpy==2.5.4
+pandas==3.1.1
+scipy==1.17.1
+
+# Orbital propagation
+sgp4==2.27
+
+# Machine learning and evaluation
+scikit-learn==1.8.0
+xgboost==3.4.1
+matplotlib==3.11.2
+
+# Dashboard and visualization
+streamlit==1.67.0
+plotly==7.1.0

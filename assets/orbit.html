@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<!--
+Responsible students:
+- Hutaf Nofal – 2312210
+
+Description: Displays the satellite and debris replay using CesiumJS.
+Main tasks:
+1. Load local Earth imagery and configure the 3D globe.
+2. Display predicted orbital positions and paths.
+3. Control replay time and camera view.
+4. Show warnings near the time of closest approach (TCA).
+Input: Orbital data and font CSS inserted by visualization.py.
+Output: Interactive 3D orbital replay.
+-->
+
+<html>
+<head>
+<meta charset="utf-8">
+<script>window.CESIUM_BASE_URL = "/Cesium/";</script>
+<script src="/Cesium/Cesium.js"></script>
+<link rel="stylesheet" href="/Cesium/Widgets/widgets.css">
+<style>
+body { margin: 0; background: #0D141C; color: white; font-family: Arial, sans-serif; }
+#globe { height: 620px; }
+button { padding: 8px 12px; margin: 5px; cursor: pointer; }
+#warning { position: absolute; top: 70px; left: 15px; max-width: 70%; background: #49352b; padding: 12px; z-index: 5; }
+__ORBIT_FONT_CSS__
+body {background:#080D16;font-family:'Share Tech',sans-serif;}
+#globe {border:1px solid #344056;border-radius:12px;overflow:hidden;box-sizing:border-box;}
+button {font:15px 'Share Tech',sans-serif;color:#E9E6DF;background:#25334B;border:1px solid #64789B;border-radius:7px;}
+#warning {background:rgba(65,31,36,.96);border:1px solid #E38D91;border-radius:10px;color:#FFF0EC;}
+</style>
+</head>
+<body>
+<button id="earth">Earth view</button>
+<button id="jump">Go to TCA</button>
+<button id="restart">Restart replay</button>
+<div id="globe"></div>
+<div id="warning" hidden><span id="message"></span><button id="close">Close</button></div>
+<script>
+const data = __ORBIT_DATA__;
+if (typeof Cesium === 'undefined') {
+    document.getElementById('globe').textContent = 'CesiumJS could not load. Check the local assets/Cesium folder.';
+} else {
+    
+    //Configure the local 3D viewer.
+    const viewer = window.viewer = new Cesium.Viewer('globe', {
+        globe: new Cesium.Globe(Cesium.Ellipsoid.WGS84),
+        baseLayer: false, baseLayerPicker: false, geocoder: false,
+        terrainProvider: new Cesium.EllipsoidTerrainProvider(),
+        animation: true, timeline: true, shouldAnimate: false,
+        homeButton: false, sceneModePicker: false, navigationHelpButton: false
+    });
+    viewer.scene.globe.baseColor = Cesium.Color.fromCssColorString('#24465e');
+    viewer.scene.globe.enableLighting = false;
+    
+    //Local Earth imagery, no ion token required
+    Cesium.TileMapServiceImageryProvider.fromUrl(
+        '/Cesium/Assets/Textures/NaturalEarthII/'
+    ).then(provider => viewer.imageryLayers.addImageryProvider(provider)).catch(error => console.warn("Earth imagery unavailable:", error));
+    
+    //Set the replay time range and playback speed.
+    const start = Cesium.JulianDate.fromIso8601(data.start);
+    const end = Cesium.JulianDate.fromIso8601(data.end);
+    const tca = Cesium.JulianDate.fromIso8601(data.tca);
+    viewer.clock.startTime = start.clone();
+    viewer.clock.stopTime = end.clone();
+    viewer.clock.currentTime = start.clone();
+    viewer.clock.clockRange = Cesium.ClockRange.CLAMPED;
+    viewer.clock.multiplier = 30;
+    viewer.timeline.zoomTo(start, end);
+
+    //Create a moving object and its predicted path.
+    //Each sample contains elapsed seconds, x, y and z in meters.
+    function addObject(name, samples, color) {
+        const position = new Cesium.SampledPositionProperty();
+        const path = [];
+        for (let i = 0; i < samples.length; i += 4) {
+            const elapsedSeconds = samples[i];
+            const x = samples[i + 1];
+            const y = samples[i + 2];
+            const z = samples[i + 3];
+            const time = Cesium.JulianDate.addSeconds(start, elapsedSeconds, new Cesium.JulianDate());
+            const point = new Cesium.Cartesian3(x, y, z);
+            position.addSample(time, point);
+            path.push(point);
+        }
+        viewer.entities.add({polyline: {positions: path, width: 2, material: color, arcType: Cesium.ArcType.NONE}});
+        return viewer.entities.add({name: name, position: position,
+            point: {pixelSize: 10, color: color, disableDepthTestDistance: 0},
+            label: {text: name, font: '14px Share Tech', pixelOffset: new Cesium.Cartesian2(0,-20)}});
+    }
+    const satellite = addObject('Satellite', data.satellite, Cesium.Color.LIME);
+    const debris = addObject('Debris', data.debris, Cesium.Color.RED);
+    function showEarth() {
+        viewer.trackedEntity = undefined;
+        viewer.camera.lookAtTransform(Cesium.Matrix4.IDENTITY);
+        viewer.camera.setView({
+            destination: Cesium.Cartesian3.fromDegrees(35, 20, 22000000),
+            orientation: {heading: 0, pitch: -Cesium.Math.PI_OVER_TWO, roll: 0}
+        });
+    }
+    viewer.scene.globe.show = true;
+    viewer.scene.globe.translucency.enabled = false;
+    showEarth();
+    document.getElementById('earth').onclick = showEarth;
+    let shown = false;
+    const warning = document.getElementById('warning');
+    document.getElementById('message').textContent = data.message;
+    
+    //Show a warning once during the last five minutes before TCA.
+    function updateWarning(clock) {
+        const remaining = Cesium.JulianDate.secondsDifference(tca, clock.currentTime);
+        if (remaining > 300) {
+            shown = false;
+            warning.hidden = true;
+        }
+        if (data.warning && remaining >= 0 && remaining <= 300 && !shown) {
+            warning.hidden = false;
+            shown = true;
+        }
+    }
+
+    function closeWarning() {
+        warning.hidden = true;
+    }
+
+    function goToTCA() {
+        viewer.clock.currentTime = tca.clone();
+        viewer.clock.shouldAnimate = false;
+        viewer.trackedEntity = undefined;
+        viewer.camera.lookAtTransform(Cesium.Matrix4.IDENTITY);
+        const point = satellite.position.getValue(tca);
+        if (point) {
+            const location = Cesium.Cartographic.fromCartesian(point);
+            viewer.camera.setView({destination: Cesium.Cartesian3.fromRadians(location.longitude, location.latitude, 22000000), orientation: {heading: 0, pitch: -Cesium.Math.PI_OVER_TWO, roll: 0}});
+        }
+        if (data.warning) {
+            warning.hidden = false;
+            shown = true;
+        }
+    }
+
+    function restartReplay() {
+        showEarth();
+        viewer.clock.currentTime = start.clone();
+        shown = false;
+        warning.hidden = true;
+        viewer.clock.shouldAnimate = true;
+    }
+
+    //Connect the controls to their functions.
+    viewer.clock.onTick.addEventListener(updateWarning);
+    document.getElementById('close').onclick = closeWarning;
+    document.getElementById('jump').onclick = goToTCA;
+    document.getElementById('restart').onclick = restartReplay;
+}
+</script>
+</body>
+</html>

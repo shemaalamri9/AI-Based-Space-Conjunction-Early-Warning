@@ -1,0 +1,63 @@
+{
+  "model_type": "XGBoost",
+  "features": [
+    "coarse_distance_km",
+    "coarse_time_to_tca_minutes",
+    "satellite_inclination_deg",
+    "debris_inclination_deg",
+    "inclination_difference_deg",
+    "satellite_eccentricity",
+    "debris_eccentricity",
+    "satellite_mean_motion",
+    "debris_mean_motion",
+    "linear_miss_distance_km",
+    "linear_offset_seconds",
+    "coarse_relative_speed_km_s",
+    "closing_speed_km_s",
+    "relative_x_km",
+    "relative_y_km",
+    "relative_z_km",
+    "relative_vx_km_s",
+    "relative_vy_km_s",
+    "relative_vz_km_s",
+    "satellite_tle_age_hours",
+    "debris_tle_age_hours",
+    "mean_motion_difference"
+  ],
+  "class_mapping": {
+    "0": "Low",
+    "1": "Medium",
+    "2": "High"
+  },
+  "risk_thresholds_km": {
+    "high": 1,
+    "medium": 10
+  },
+  "random_state": 42,
+  "experimental_model": true,
+  "label_source": "SGP4 refined distance rules",
+  "training_records": 17520,
+  "training_months": [
+    1,
+    2,
+    6,
+    7
+  ],
+  "training_year": 2026,
+  "parameters": {
+    "objective": "multi:softprob",
+    "num_class": 3,
+    "n_estimators": 200,
+    "max_depth": 4,
+    "learning_rate": 0.05,
+    "reg_alpha": 0.1,
+    "reg_lambda": 1,
+    "tree_method": "hist",
+    "eval_metric": "mlogloss",
+    "importance_type": "gain",
+    "random_state": 42,
+    "n_jobs": -1
+  },
+  "probability_note": "Scores from balanced training are not calibrated collision probabilities",
+  "independent_testing_completed": false
+}

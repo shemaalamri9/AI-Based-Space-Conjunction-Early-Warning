@@ -1,0 +1,500 @@
+/* 
+ * Responsible students:
+ * - Hutaf Nofal – 2312210
+ *
+ * Description:
+ * Styles the Streamlit dashboard and its pages.
+ * Main tasks:
+ * 1. Set colors, fonts and page layout.
+ * 2. Style cards, tables, controls and warnings.
+ * 3. Support smaller screens.
+ * 4. Apply the final glass theme overrides.
+*/
+
+/* Theme colors */
+:root {
+    color-scheme: dark;
+
+    --background: #0D141C;
+    --card: rgba(151, 175, 195, 0.06);
+    --card-solid: #151F29;
+    --border: #29343E;
+    --accent: #86B9A5;
+    --text: #E8ECEF;
+    --muted: #A3ADB7;
+
+    --high: #D68B85;
+    --medium: #D4B577;
+    --low: #86B9A5;
+
+    --body-font: Arial, sans-serif;
+    --heading-font: Arial, sans-serif;
+}
+
+/* Main background */
+html,
+body,
+.stApp,
+.stAppViewContainer,
+[data-testid="stMain"] {
+    background-color: var(--background) !important;
+    color: var(--text) !important;
+    font-family: var(--body-font) !important;
+}
+
+.block-container {
+    max-width: 1500px;
+    padding-top: 2.5rem;
+    padding-bottom: 3rem;
+}
+
+header[data-testid="stHeader"] {
+    background-color: var(--background) !important;
+}
+
+/* Typography */
+.stApp p,
+.stApp label,
+.stApp button,
+.stApp input,
+.stApp li,
+.stApp h2,
+.stApp h3,
+.stApp h4,
+[data-testid="stMetricLabel"],
+[data-testid="stMetricValue"],
+[data-baseweb="select"] {
+    font-family: var(--body-font) !important;
+}
+
+.stApp h1 {
+    font-family: var(--heading-font) !important;
+    font-size: 32px !important;
+    font-weight: 400 !important;
+    line-height: 1.3 !important;
+    color: var(--text) !important;
+    padding-bottom: 12px;
+}
+
+.stApp h2,
+.stApp h3,
+.stApp h4 {
+    color: var(--text) !important;
+    font-weight: 400 !important;
+}
+
+.stApp h3 {
+    font-size: 19px !important;
+}
+
+.stApp p,
+.stApp li {
+    color: var(--text);
+    line-height: 1.8;
+}
+
+[data-testid="stCaptionContainer"],
+[data-testid="stCaptionContainer"] p {
+    color: var(--muted) !important;
+    font-size: 12px !important;
+}
+
+/* Top navigation */
+.st-key-top_navigation {
+    padding: 8px 0;
+}
+
+.brand-name {
+    font-family: var(--body-font);
+    color: var(--text);
+    font-size: 16px;
+    padding-top: 10px;
+}
+
+.st-key-top_navigation .stButton > button {
+    background: transparent !important;
+    color: var(--muted) !important;
+    border: 1px solid transparent !important;
+    border-radius: 7px !important;
+    min-height: 42px;
+    font-weight: 400 !important;
+}
+
+.st-key-top_navigation .stButton > button p {
+    color: inherit !important;
+    font-size: 14px !important;
+}
+
+.st-key-top_navigation .stButton > button[kind="primary"] {
+    background: rgba(134, 185, 165, 0.08) !important;
+    color: var(--accent) !important;
+    border-color: rgba(134, 185, 165, 0.25) !important;
+}
+
+.st-key-top_navigation .stButton > button:hover {
+    color: var(--text) !important;
+}
+
+.st-key-top_navigation .stButton > button[kind="primary"]:hover {
+    color: var(--accent) !important;
+}
+
+/* Dividers */
+.stApp hr {
+    border-color: var(--border) !important;
+    margin-top: 10px;
+    margin-bottom: 20px;
+}
+
+/* Overview metric cards */
+[data-testid="stMetric"] {
+    background: var(--card) !important;
+    border: 1px solid var(--border) !important;
+    border-radius: 10px !important;
+    padding: 22px 20px !important;
+    min-height: 135px;
+}
+
+[data-testid="stMetric"]:hover {
+    background: var(--card) !important;
+    border-color: var(--border) !important;
+}
+
+[data-testid="stMetricLabel"],
+[data-testid="stMetricLabel"] * {
+    font-family: var(--body-font) !important;
+    color: var(--muted) !important;
+    font-size: 13px !important;
+    font-weight: 400 !important;
+}
+
+[data-testid="stMetricValue"],
+[data-testid="stMetricValue"] * {
+    font-family: var(--body-font) !important;
+    color: var(--text) !important;
+    font-size: 26px !important;
+    font-weight: 400 !important;
+}
+
+.st-key-next_tca_card [data-testid="stMetricValue"],
+.st-key-next_tca_card [data-testid="stMetricValue"] * {
+    font-size: 21px !important;
+    line-height: 1.5 !important;
+    white-space: normal !important;
+    overflow-wrap: anywhere !important;
+}
+
+/* Dashboard and About panels */
+.st-key-approaches_panel,
+.st-key-distribution_panel,
+.st-key-details_panel,
+.st-key-project_idea_panel,
+.st-key-features_panel,
+.st-key-team_panel {
+    background: var(--card) !important;
+    border: 1px solid var(--border) !important;
+    border-radius: 10px !important;
+    padding: 20px !important;
+}
+
+/* Table and chart panel alignment */
+.st-key-approaches_panel,
+.st-key-distribution_panel {
+    min-height: 445px;
+}
+
+/* Risk filters */
+[data-testid="stRadio"] {
+    padding: 4px 0 8px;
+}
+
+[data-testid="stRadio"] label {
+    color: var(--muted) !important;
+    font-size: 13px !important;
+}
+
+[data-testid="stRadio"] input {
+    accent-color: var(--accent);
+}
+
+/* Close approaches table */
+[data-testid="stDataFrame"] {
+    border: 1px solid var(--border) !important;
+    border-radius: 7px !important;
+    overflow: hidden;
+}
+
+/* Risk distribution legend */
+.risk-legend {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-family: var(--body-font);
+    font-size: 13px;
+    color: var(--muted);
+    padding: 5px 4px;
+}
+
+.risk-legend-label {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+}
+
+.risk-dot {
+    display: inline-block;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+}
+
+/* Close approach details */
+.st-key-details_panel [data-testid="stMetric"] {
+    background: transparent !important;
+    border: none !important;
+    padding: 12px 4px !important;
+    min-height: 85px;
+}
+
+.st-key-details_panel [data-testid="stMetricValue"],
+.st-key-details_panel [data-testid="stMetricValue"] * {
+    font-size: 20px !important;
+    white-space: normal !important;
+    overflow-wrap: anywhere !important;
+    line-height: 1.5 !important;
+}
+
+.detail-risk-label {
+    color: var(--muted);
+    font-family: var(--body-font);
+    font-size: 13px;
+    padding-top: 12px;
+    margin-bottom: 8px;
+}
+
+.detail-risk-value {
+    font-family: var(--body-font);
+    font-size: 20px;
+    font-weight: 400;
+}
+
+/* Selection field */
+[data-testid="stSelectbox"] [data-baseweb="select"] > div {
+    background-color: var(--background) !important;
+    border-color: var(--border) !important;
+    border-radius: 7px !important;
+    color: var(--text) !important;
+}
+
+[data-testid="stSelectbox"] label {
+    color: var(--muted) !important;
+    font-size: 13px !important;
+}
+
+/* Alert messages */
+[data-testid="stAlert"] {
+    border-radius: 7px !important;
+    font-family: var(--body-font) !important;
+}
+
+[data-testid="stAlert"] p {
+    font-size: 13px !important;
+}
+
+/* About page */
+.st-key-project_idea_panel p,
+.st-key-features_panel li,
+.st-key-team_panel p {
+    font-size: 15px;
+    line-height: 1.9;
+}
+
+.st-key-features_panel li {
+    margin-bottom: 5px;
+}
+
+/* Hide unnecessary interface elements */
+a.header-anchor,
+[data-testid="stHeaderActionElements"],
+[data-testid="stDeployButton"],
+[data-testid="stAppDeployButton"],
+[data-testid="stMainMenu"],
+[data-testid="stMainMenuButton"],
+#MainMenu,
+.stDeployButton,
+button[title="Deploy"],
+button[aria-label="Deploy"] {
+    display: none !important;
+}
+
+/* Responsive layout */
+@media (max-width: 768px) {
+    .block-container {
+        padding-top: 2rem;
+        padding-left: 1rem;
+        padding-right: 1rem;
+    }
+
+    .stApp h1 {
+        font-size: 32px !important;
+    }
+
+    .brand-name {
+        font-size: 14px;
+    }
+
+    [data-testid="stMetric"] {
+        min-height: 110px;
+        padding: 16px !important;
+    }
+
+    [data-testid="stMetricValue"],
+    [data-testid="stMetricValue"] * {
+        font-size: 28px !important;
+    }
+
+    .st-key-approaches_panel,
+    .st-key-distribution_panel {
+        min-height: auto;
+    }
+}
+
+/* Final glass theme: keep these overrides after the base and responsive rules. */
+
+:root {
+    --background: #080D16;
+    --card: rgba(16,25,42,.78);
+    --card-solid: #151E30;
+    --border: rgba(155,180,215,.23);
+    --accent: #A99BCB;
+    --text: #E9E6DF;
+    --muted: #B3C0D4;
+    --body-font: "Share Tech",sans-serif;
+    --heading-font: "Fraunces",Georgia,serif;
+    --data-font: "Bitcount Single",monospace;
+}
+
+.stAppViewContainer,
+[data-testid="stMain"] {
+    background: transparent !important;
+}
+
+header[data-testid="stHeader"] {
+    background: rgba(8,13,22,.65) !important;
+}
+
+[data-testid="stSidebar"] {
+    background: rgba(8,13,22,.94) !important;
+    border-right: 1px solid var(--border);
+}
+
+[data-testid="stSidebar"] [role="radiogroup"] {
+    gap: 9px;
+}
+
+[data-testid="stSidebar"] [role="radiogroup"] label {
+    padding: 10px 12px;
+    border: 1px solid transparent;
+    border-radius: 9px;
+}
+
+[data-testid="stSidebar"] [role="radiogroup"] label:has(input:checked) {
+    background: rgba(169,155,203,.17);
+    border-color: var(--border);
+}
+
+.brand-kicker {
+    font: 12px var(--body-font);
+    letter-spacing: 2px;
+    color: #A9BCD7;
+}
+
+.brand-title {
+    font: 32px/1.1 var(--heading-font);
+    color: var(--text);
+    margin: 14px 0;
+}
+
+.mission-hero {
+    padding: 30px 26px;
+    margin-bottom: 10px;
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    background: linear-gradient(100deg,rgba(15,25,45,.92),rgba(15,25,45,.2));
+}
+
+.mission-hero h1 {
+    font-size: clamp(28px,3vw,44px) !important;
+    margin: 12px 0 0;
+}
+
+.mission-hero p {
+    color: var(--muted);
+    margin: 0;
+}
+
+.stApp h1,
+.stApp h2 {
+    font-family: var(--heading-font) !important;
+}
+
+.stApp h3 {
+    font-family: var(--body-font) !important;
+    letter-spacing: .4px;
+}
+
+[data-testid="stMetric"],
+.st-key-approaches_panel,
+.st-key-distribution_panel,
+.st-key-details_panel,
+.st-key-project_idea_panel,
+.st-key-features_panel,
+.st-key-team_panel,
+[data-testid="stForm"] {
+    background: var(--card) !important;
+    backdrop-filter: blur(12px);
+    border: 1px solid var(--border) !important;
+    border-radius: 14px !important;
+}
+
+[data-testid="stMetricValue"],
+[data-testid="stMetricValue"] * {
+    font-family: var(--data-font) !important;
+    font-size: clamp(22px,2.2vw,34px) !important;
+}
+
+.st-key-details_panel [data-testid="stMetricValue"],
+.st-key-details_panel [data-testid="stMetricValue"] * {
+    font-size: 20px !important;
+}
+
+.st-key-next_tca_card [data-testid="stMetricValue"],
+.st-key-next_tca_card [data-testid="stMetricValue"] * {
+    font-size: 21px !important;
+}
+
+.risk-legend > span {
+    font-family: var(--data-font);
+}
+
+.stButton button,
+.stFormSubmitButton button {
+    border: 1px solid #65779B !important;
+    background: linear-gradient(120deg,#283951,#3A3456) !important;
+    color: #F2F0EB !important;
+    border-radius: 9px !important;
+}
+
+.stButton button:hover,
+.stFormSubmitButton button:hover {
+    border-color: #A99BCB !important;
+}
+
+[data-testid="stNumberInput"] input {
+    font-family: var(--data-font) !important;
+}
+
+[data-testid="stExpander"] {
+    background: rgba(12,20,34,.72);
+    border-radius: 10px;
+}

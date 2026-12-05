@@ -1,0 +1,16 @@
+[theme]
+
+# Use the dark theme.
+base = "dark"
+
+# Color for interactive elements.
+primaryColor = "#A99BCB"
+
+# Main dashboard background.
+backgroundColor = "#080D16"
+
+# Background for the sidebar and widgets.
+secondaryBackgroundColor = "#151E30"
+
+# Default text color.
+textColor = "#E9E6DF"
